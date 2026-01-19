@@ -19,12 +19,12 @@ const generateToken = (userId) => {
 const signup = async (req, res) => {
 
   try {
-    const { firstName, lastName, email, phoneNumber, password } = req.body;
+    const { firstName, lastName, userType, email, phoneNumber, password } = req.body;
 
-    if (!firstName || !lastName || !email || !phoneNumber || !password) {
+    if (!firstName || !lastName ||!userType || !email || !phoneNumber || !password) {
       return res.status(400).json({
         success: false,
-        message: "First name, last name, email, phone number, and password are required",
+        message: "First name, last name, userType, email, phone number, and password are required",
       });
     }
 
@@ -44,6 +44,7 @@ const signup = async (req, res) => {
       firstName,
       lastName,
       phoneNumber,
+      userType,
       email,
       password: hashedPassword,
     });
@@ -61,6 +62,7 @@ const signup = async (req, res) => {
         _id: newUser._id,
         firstName: newUser.firstName,
         lastName: newUser.lastName,
+        userType: newUser.userType,
         phoneNumber: newUser.phoneNumber,
         email: newUser.email,
       },
@@ -118,6 +120,8 @@ const login = async (req, res) => {
         _id: user._id,
         firstName: user.firstName,
         lastName: user.lastName,
+        userType: user.userType,
+        phoneNumber: user.phoneNumber,
         email: user.email,
       },
     });
